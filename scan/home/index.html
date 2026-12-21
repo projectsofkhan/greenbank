@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Green Bank · Rewards Home</title>
+  <title>SmartBin · Rewards Home</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,27 +33,89 @@
     }
     body { display: flex; flex-direction: column; min-height: 100vh; }
 
-    /* Topbar — logo only, no member chip */
+    /* Topbar — SmartBin brand (clickable → scan home) + school chip */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
       align-items: center;
-      padding: 16px 24px;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
       border-bottom: 1px solid var(--line);
-      background: var(--white);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
-    .brand-logo { height: 32px; width: auto; display: block; }
-    .brand-fallback {
-      display: none;
+
+    .brand {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 10px;
+      transition: opacity 0.15s ease;
     }
-    .brand-fallback::before {
+    .brand:hover { opacity: 0.85; }
+    .brand:focus-visible { outline: 2px solid var(--green-500); outline-offset: 4px; }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      box-shadow: 0 4px 12px rgba(34, 160, 107, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      flex-shrink: 0;
+    }
+    .brand:hover .brand-mark {
+      transform: translateY(-1px) rotate(-4deg);
+      box-shadow: 0 6px 16px rgba(34, 160, 107, 0.38);
+    }
+    .brand-mark svg { width: 18px; height: 18px; color: #fff; }
+
+    .brand-word {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .brand-word em {
+      font-style: normal;
+      background: linear-gradient(92deg, var(--green-500), var(--green-700));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .school-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--green-300);
+      background: linear-gradient(180deg, #f4fcf8, var(--green-100));
+      color: var(--green-900);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .school-chip::before {
       content: "";
-      width: 10px; height: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
       background: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(34, 160, 107, 0.16);
+      flex-shrink: 0;
     }
 
     /* Page */
@@ -80,6 +142,34 @@
       letter-spacing: 0.24em;
       color: var(--green-700);
     }
+
+    .school-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background:
+        linear-gradient(var(--white), var(--white)) padding-box,
+        linear-gradient(90deg, var(--green-500), var(--green-300), var(--green-500)) border-box;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green-900);
+      line-height: 1.4;
+    }
+    .school-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-500);
+      box-shadow: 0 0 0 4px rgba(34, 160, 107, 0.14);
+      flex-shrink: 0;
+    }
+
     .hero h1 {
       font-size: 2.2rem;
       font-weight: 800;
@@ -87,6 +177,12 @@
       line-height: 1.1;
       color: var(--ink);
       max-width: 640px;
+    }
+    .grad {
+      background: linear-gradient(92deg, var(--green-500) 0%, var(--green-700) 55%, var(--green-900) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
     .hero .sub {
       font-size: 1rem;
@@ -300,15 +396,22 @@
     .foot {
       border-top: 1px solid var(--line);
       background: var(--white);
-      padding: 16px 24px;
+      padding: 18px 24px;
       text-align: center;
     }
-    .foot span {
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.18em;
       color: var(--muted);
+      text-transform: uppercase;
     }
+    .foot .dot { color: var(--green-300); }
     .foot a {
       color: var(--green-700);
       text-decoration: none;
@@ -416,9 +519,15 @@
 
     /* Mobile */
     @media (max-width: 720px) {
+      .topbar { padding: 12px 16px; }
+      .school-chip { display: none; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+      .brand-word { font-size: 1rem; }
+
       .page { padding: 24px 16px 56px; gap: 32px; }
       .hero h1 { font-size: 1.6rem; }
       .hero .sub { font-size: 0.9rem; }
+      .school-badge { font-size: 0.56rem; letter-spacing: 0.12em; padding: 7px 14px 7px 11px; }
 
       .stats { grid-template-columns: 1fr; }
       .stat { border-right: none; border-bottom: 1px solid var(--line); padding: 16px 20px; }
@@ -437,24 +546,40 @@
 
       .detail { flex-direction: column; gap: 4px; }
       .detail-key { width: auto; }
+
+      .foot-inner { font-size: 0.6rem; letter-spacing: 0.12em; }
     }
   </style>
 </head>
 <body>
 
   <header class="topbar">
-    <img src="/da.png" alt="Green Bank" class="brand-logo"
-         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-    <div class="brand-fallback">GREEN BANK</div>
+    <!-- Clicking the SmartBin brand takes you back to the scan home.
+         Change href="/" to your scan-home URL if it lives elsewhere. -->
+    <a class="brand" href="/" aria-label="SmartBin — back to scan home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16"/>
+          <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+          <path d="M6.5 7l.9 11.2A2 2 0 0 0 9.4 20h5.2a2 2 0 0 0 2-1.8L17.5 7"/>
+          <path d="M10.5 11v5M13.5 11v5"/>
+        </svg>
+      </span>
+      <span class="brand-word">Smart<em>Bin</em></span>
+    </a>
+    <span class="school-chip">Little Flower Convent Higher Secondary School</span>
   </header>
 
   <main class="page">
 
     <section class="hero">
-      <div class="label">WELCOME</div>
-      <h1>Green Bank Rewards</h1>
+      <div class="school-badge">
+        <span class="school-badge-dot" aria-hidden="true"></span>
+        Little Flower Convent Higher Secondary School
+      </div>
+      <h1>SmartBin <span class="grad">Rewards</span></h1>
       <p class="sub">
-        Scan the QR code on any Green Bank station to earn 100 points per scan.
+        Scan the QR code on any SmartBin station to earn 100 points per scan.
         Redeem your points for posters and frames, delivered to your door.
       </p>
     </section>
@@ -477,7 +602,7 @@
         <div class="step">
           <div class="step-num">STEP 01</div>
           <div class="step-title">Scan a QR code</div>
-          <p class="step-desc">Every Green Bank station prints a unique QR on the bin. Scan it with your phone's camera.</p>
+          <p class="step-desc">Every SmartBin station prints a unique QR on the bin. Scan it with your phone's camera.</p>
         </div>
         <div class="step">
           <div class="step-num">STEP 02</div>
@@ -487,7 +612,7 @@
         <div class="step">
           <div class="step-num">STEP 03</div>
           <div class="step-title">Order rewards</div>
-          <p class="step-desc">Redeem your points for posters or framed prints from Carmedia, delivered in 4–9 days.</p>
+          <p class="step-desc">Redeem your points for posters or framed prints from ZoneX Studio, delivered in 4–9 days.</p>
         </div>
       </div>
     </section>
@@ -495,7 +620,7 @@
     <section class="shop">
       <div class="label">REWARDS</div>
       <h2>Available to order</h2>
-      <p class="sub">All products are fulfilled by Carmedia. Orders are placed via Instagram DM.</p>
+      <p class="sub">All products are fulfilled by ZoneX Studio. Orders are placed via Instagram DM.</p>
 
       <div class="grid">
         <article class="card">
@@ -570,14 +695,18 @@
       <div class="label">NOTE</div>
       <p class="note-text">
         Points are verified by our team before orders ship. Delivery usually takes 4–9 days after confirmation.
-        To earn more points, visit any Green Bank station and scan the QR code on the bin.
+        To earn more points, visit any SmartBin station and scan the QR code on the bin.
       </p>
     </section>
 
   </main>
 
   <footer class="foot">
-    <span>REWARDS FULFILLED BY <a href="https://instagram.com/carmedia.in" target="_blank" rel="noopener noreferrer">@CARmedia.in</a></span>
+    <div class="foot-inner">
+      <span>Little Flower Convent Higher Secondary School</span>
+      <span class="dot">·</span>
+      <span>REWARDS FULFILLED BY <a href="https://instagram.com/zonexstudio" target="_blank" rel="noopener noreferrer">@zonexstudio</a></span>
+    </div>
   </footer>
 
   <div class="modal-back hidden" id="modalBack">
@@ -598,7 +727,7 @@
         <div class="detail-list">
           <div class="detail">
             <span class="detail-key">Order via</span>
-            <span class="detail-val">Instagram DM to <strong>@carmedia.in</strong></span>
+            <span class="detail-val">Instagram DM to <strong>@zonexstudio</strong></span>
           </div>
           <div class="detail">
             <span class="detail-key">Verification</span>
@@ -609,13 +738,13 @@
             <span class="detail-val">Usually 4–9 days after confirmation.</span>
           </div>
         </div>
-        <a class="btn solid insta" href="https://instagram.com/carmedia.in" target="_blank" rel="noopener noreferrer">
+        <a class="btn solid insta" href="https://instagram.com/zonexstudio" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <rect x="3" y="3" width="18" height="18" rx="5"/>
             <circle cx="12" cy="12" r="4"/>
             <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
           </svg>
-          @carmedia.in
+          @zonexstudio
         </a>
       </div>
 
@@ -632,7 +761,7 @@
             <span class="detail-val" id="insufficientRequired">0</span>
           </div>
         </div>
-        <p class="modal-note">Scan more QR codes from Green Bank stations to earn additional points.</p>
+        <p class="modal-note">Scan more QR codes from SmartBin stations to earn additional points.</p>
       </div>
     </div>
   </div>
@@ -643,9 +772,9 @@
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhmZXZlZGJxa2pnd3ljZHRyYW5tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1Mzk4MDgsImV4cCI6MjEwODExNTgwOH0.RYainvFoFqOe-cF5CcjPPtGa3NJs4PHcqtDaZOrLbHY";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const DEVICE_KEY = "greenbank.device";
-    const NAME_KEY   = "greenbank.name";
-    const POINTS_KEY = "greenbank.points";
+    const DEVICE_KEY = "smartbin.device";
+    const NAME_KEY   = "smartbin.name";
+    const POINTS_KEY = "smartbin.points";
     const $ = (id) => document.getElementById(id);
 
     function getDeviceId() {
@@ -713,7 +842,7 @@
       $("modalLabel").textContent = "ORDER";
       $("infoTitle").textContent = name;
       $("infoText").innerHTML =
-        `Order your <strong>${name.toLowerCase()}</strong> by messaging <strong>@carmedia.in</strong> on Instagram. ` +
+        `Order your <strong>${name.toLowerCase()}</strong> by messaging <strong>@zonexstudio</strong> on Instagram. ` +
         `Total cost: <strong>${price.toLocaleString()} points</strong>.`;
       $("modalBack").classList.remove("hidden");
     }
