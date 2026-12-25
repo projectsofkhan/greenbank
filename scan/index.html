@@ -3,122 +3,477 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Green Bank · Reward</title>
+  <title>SmartBin · Rewards Home</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/scan/scan.css" />
+  <style>
+    :root {
+      --green-900: #0f3d2e;
+      --green-700: #176b4d;
+      --green-500: #22a06b;
+      --green-300: #6ed6a2;
+      --green-100: #e6f6ee;
+      --amber-500: #e8a33d;
+      --amber-100: #fdf3e3;
+      --ink: #0b0f0d;
+      --muted: #6b7770;
+      --line: #d9e0db;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(15, 61, 46, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 61, 46, 0.10);
+      --shadow-lg: 0 16px 40px rgba(15, 61, 46, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 24px;
+      border-bottom: 1px solid rgba(217, 224, 219, 0.7);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); cursor: pointer;
+      border-radius: 10px; transition: opacity 0.15s ease;
+    }
+    .brand:hover { opacity: 0.85; }
+    .brand:focus-visible { outline: 2px solid var(--green-500); outline-offset: 4px; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      box-shadow: 0 4px 12px rgba(34, 160, 107, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      flex-shrink: 0;
+    }
+    .brand:hover .brand-mark {
+      transform: translateY(-1px) rotate(-4deg);
+      box-shadow: 0 6px 16px rgba(34, 160, 107, 0.38);
+    }
+    .brand-mark svg { width: 18px; height: 18px; color: #fff; }
+    .brand-word { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .brand-word em {
+      font-style: normal;
+      background: linear-gradient(92deg, var(--green-500), var(--green-700));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .school-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--green-300);
+      background: linear-gradient(180deg, #f4fcf8, var(--green-100));
+      color: var(--green-900);
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+    }
+    .school-chip::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(34, 160, 107, 0.16); flex-shrink: 0;
+    }
+
+    /* Page */
+    .page {
+      flex: 1; width: 100%; max-width: 980px; margin: 0 auto;
+      padding: 36px 24px 72px; display: flex; flex-direction: column; gap: 44px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: flex; flex-direction: column; gap: 14px;
+      padding: 34px 32px;
+      border-radius: 22px;
+      background:
+        radial-gradient(120% 120% at 100% 0%, rgba(110, 214, 162, 0.28) 0%, rgba(255,255,255,0) 55%),
+        linear-gradient(135deg, #ffffff 0%, #f2fbf6 100%);
+      border: 1px solid var(--green-100);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -60px; bottom: -80px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(34,160,107,0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em;
+      color: var(--green-700); text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 2.3rem; font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.08; color: var(--ink); max-width: 640px;
+    }
+    .grad {
+      background: linear-gradient(92deg, var(--green-500) 0%, var(--green-700) 55%, var(--green-900) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero .sub { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.6; }
+
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .stat {
+      position: relative;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 6px;
+      overflow: hidden;
+    }
+    .stat::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; background: linear-gradient(180deg, var(--green-500), var(--green-700));
+    }
+    .stat-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
+      color: var(--ink); font-variant-numeric: tabular-nums;
+    }
+
+    /* How it works */
+    .how { display: flex; flex-direction: column; gap: 20px; }
+    .how h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 16px; padding: 22px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .step:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--green-100); color: var(--green-700);
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .step-title { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+    /* Shop */
+    .shop { display: flex; flex-direction: column; gap: 20px; }
+    .shop-head { display: flex; flex-direction: column; gap: 8px; }
+    .shop h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .shop .sub { font-size: 0.9rem; color: var(--muted); max-width: 580px; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      position: relative;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 18px; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--green-300);
+    }
+    .card-media {
+      position: relative; aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(110, 214, 162, 0.35), transparent 60%),
+        linear-gradient(135deg, var(--green-100), #f7fdfa);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-media.ph { background: var(--green-700); }
+    .card-media .ph-text {
+      display: none; color: var(--white); font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.22em; text-align: center;
+    }
+    .card-media.ph .ph-text { display: block; }
+    .card-icon {
+      width: 64px; height: 64px; color: var(--green-700);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-icon { transform: scale(1.08) rotate(-3deg); }
+    .card-icon svg { width: 100%; height: 100%; }
+
+    /* Badges */
+    .badge {
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 999px;
+      font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #fff;
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      box-shadow: 0 4px 12px rgba(34, 160, 107, 0.35);
+    }
+    .badge.save { background: linear-gradient(135deg, #f0b25a, #d8892b); box-shadow: 0 4px 12px rgba(232, 163, 61, 0.35); }
+    .badge.hot { background: linear-gradient(135deg, #ef6b6b, #d64545); box-shadow: 0 4px 12px rgba(214, 69, 69, 0.32); }
+    .badge.new { background: linear-gradient(135deg, #4f9cf0, #2f6fd0); box-shadow: 0 4px 12px rgba(47, 111, 208, 0.32); }
+
+    .card-body {
+      padding: 14px 16px 16px; display: flex; flex-direction: column;
+      gap: 6px; flex: 1;
+    }
+    .card-cat {
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.16em;
+      color: var(--green-700); text-transform: uppercase;
+    }
+    .card-name { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+    .card-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.45; flex: 1; margin-bottom: 6px; }
+    .card-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .card-price {
+      font-size: 1.12rem; font-weight: 800; color: var(--green-700);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-price span { font-size: 0.68rem; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; margin-left: 2px; }
+    .card-old {
+      font-size: 0.74rem; color: var(--muted); text-decoration: line-through;
+      font-weight: 600;
+    }
+    .card-actions { display: flex; gap: 8px; }
+
+    .btn {
+      border: none; cursor: pointer; font-family: inherit; font-weight: 700;
+      font-size: 0.82rem; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      min-height: 38px; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.solid {
+      flex: 1; background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: var(--white); padding: 10px 12px;
+      box-shadow: 0 4px 12px rgba(34, 160, 107, 0.28);
+    }
+    .btn.solid:hover { background: linear-gradient(135deg, var(--green-700), var(--green-900)); }
+    .btn.ghost {
+      width: 38px; background: transparent; border: 1px solid var(--line);
+      color: var(--muted); flex-shrink: 0;
+    }
+    .btn.ghost:hover { border-color: var(--green-500); color: var(--green-700); }
+
+    /* Note */
+    .note {
+      background: linear-gradient(135deg, var(--green-100), #f6fdf9);
+      border: 1px solid var(--green-300);
+      border-left: 4px solid var(--green-500);
+      border-radius: 14px; padding: 18px 22px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .note-text { font-size: 0.88rem; color: var(--ink); line-height: 1.55; }
+
+    /* Footer */
+    .foot { border-top: 1px solid var(--line); background: var(--white); padding: 18px 24px; text-align: center; }
+    .foot-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+      color: var(--muted); text-transform: uppercase;
+    }
+    .foot .dot { color: var(--green-300); }
+    .foot a { color: var(--green-700); text-decoration: none; border-bottom: 1px solid var(--green-300); }
+    .foot a:hover { color: var(--green-900); }
+
+    /* Modal */
+    .modal-back {
+      position: fixed; inset: 0; background: rgba(11, 15, 13, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100; padding: 20px; backdrop-filter: blur(4px);
+    }
+    .modal-back.hidden { display: none; }
+    .modal {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 18px; width: min(460px, 100%); max-height: 88vh;
+      overflow-y: auto; padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; }
+    .modal-close {
+      width: 32px; height: 32px; border: 1px solid var(--line);
+      background: var(--white); color: var(--muted); cursor: pointer;
+      border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { color: var(--green-700); border-color: var(--green-500); }
+    .modal h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .modal-text { font-size: 0.9rem; color: var(--ink); line-height: 1.55; }
+    .modal-text strong { color: var(--green-700); font-weight: 600; }
+    .modal-note {
+      font-size: 0.8rem; color: var(--muted); padding: 10px 12px;
+      background: var(--green-100); border-left: 3px solid var(--green-500);
+      border-radius: 8px; margin-top: 4px;
+    }
+    .insta {
+      margin-top: 8px; background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      color: var(--white); padding: 12px 16px; font-size: 0.85rem;
+      justify-content: center; width: 100%; border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(34, 160, 107, 0.28);
+    }
+    .insta:hover { background: linear-gradient(135deg, var(--green-700), var(--green-900)); }
+    .detail-list { border-top: 1px solid var(--line); margin-top: 4px; }
+    .detail { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .detail:last-child { border-bottom: none; }
+    .detail-key {
+      width: 110px; flex-shrink: 0; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase;
+    }
+    .detail-val { font-size: 0.86rem; color: var(--ink); line-height: 1.5; }
+    .detail-val strong { color: var(--green-700); font-weight: 600; }
+
+    .hidden { display: none !important; }
+
+    /* Mobile */
+    @media (max-width: 720px) {
+      .topbar { padding: 12px 16px; }
+      .school-chip { display: none; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+      .brand-word { font-size: 1rem; }
+
+      .page { padding: 22px 16px 56px; gap: 30px; }
+      .hero { padding: 24px 20px; border-radius: 18px; }
+      .hero h1 { font-size: 1.65rem; }
+      .hero .sub { font-size: 0.9rem; }
+
+      .stats { grid-template-columns: 1fr; }
+      .stat { padding: 16px 20px; }
+      .stat-value { font-size: 1.35rem; }
+
+      .how h2, .shop h2 { font-size: 1.3rem; }
+      .steps { grid-template-columns: 1fr; gap: 10px; }
+      .step { padding: 16px 16px; }
+
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .card { flex-direction: row; align-items: stretch; }
+      .card-media { width: 104px; flex-shrink: 0; aspect-ratio: auto; }
+      .card-icon { width: 44px; height: 44px; }
+      .card-body { padding: 12px 14px; }
+      .card-desc { font-size: 0.72rem; }
+      .badge { top: 8px; left: 8px; font-size: 0.52rem; padding: 4px 7px; }
+
+      .detail { flex-direction: column; gap: 4px; }
+      .detail-key { width: auto; }
+      .foot-inner { font-size: 0.6rem; letter-spacing: 0.12em; }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="mark">
-    <img src="/da.png" alt="Green Bank" class="mark-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-    <div class="mark-fallback">GREEN BANK</div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SmartBin — back to scan home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16"/>
+          <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+          <path d="M6.5 7l.9 11.2A2 2 0 0 0 9.4 20h5.2a2 2 0 0 0 2-1.8L17.5 7"/>
+          <path d="M10.5 11v5M13.5 11v5"/>
+        </svg>
+      </span>
+      <span class="brand-word">Smart<em>Bin</em></span>
+    </a>
+    <span class="school-chip">Little Flower Convent Higher Secondary School</span>
   </header>
 
-  <main class="wrap">
+  <main class="page">
 
-    <section class="state" id="stateLoading">
-      <div class="label">VERIFYING</div>
-      <h1>Checking your code…</h1>
-      <p class="sub">This takes a moment. Please do not close the page.</p>
-      <div class="loader"></div>
-    </section>
-
-    <section class="state hidden" id="stateInvalid">
-      <div class="label">INVALID CODE</div>
-      <h1>This QR code is not recognized.</h1>
+    <section class="hero">
+      <div class="label">SCAN · EARN · REDEEM</div>
+      <h1>SmartBin <span class="grad">Rewards</span></h1>
       <p class="sub">
-        The link you opened is either incomplete, mistyped, or was never issued by Green Bank.
-        Every valid QR begins with <strong>mygreenbank.vercel.app/scan/</strong> followed by a unique code.
+        Scan the QR code on any SmartBin station to earn 100 points per scan.
+        Turn your points into study essentials — notebooks, books, stationery, and more.
       </p>
-      <div class="detail-list">
-        <div class="detail">
-          <span class="detail-key">Reason</span>
-          <span class="detail-val">QR code not found in our system.</span>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-label">BALANCE</div>
+        <div class="stat-value" id="balanceValue">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">TOTAL SCANS</div>
+        <div class="stat-value" id="scansValue">—</div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="label">HOW IT WORKS</div>
+      <h2>Three steps to rewards</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-title">Scan a QR code</div>
+          <p class="step-desc">Every SmartBin station prints a unique QR on the bin. Scan it with your phone's camera.</p>
         </div>
-        <div class="detail">
-          <span class="detail-key">What to do</span>
-          <span class="detail-val">Return to the Green Bank station and scan the QR code printed on the bin.</span>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-title">Earn 100 points</div>
+          <p class="step-desc">Each valid scan adds 100 points to your account. Each physical QR can be used only once.</p>
         </div>
-        <div class="detail">
-          <span class="detail-key">Support</span>
-          <span class="detail-val">Contact the station team if you believe this is an error.</span>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-title">Order study rewards</div>
+          <p class="step-desc">Redeem your points for study essentials from ZoneX Studio, delivered in 4–9 days.</p>
         </div>
       </div>
     </section>
 
-    <section class="state hidden" id="stateUsed">
-      <div class="label">ALREADY REDEEMED</div>
-      <h1>This QR has already been used.</h1>
-      <p class="sub">
-        Each physical QR code can be scanned only once. This one has already been claimed by a Green Bank member.
-        Points were awarded at the time of the first scan.
-      </p>
-      <div class="balance-row">
-        <span class="balance-label">YOUR BALANCE</span>
-        <span class="balance-value" id="usedBalance">0</span>
-      </div>
-      <div class="detail-list">
-        <div class="detail">
-          <span class="detail-key">Status</span>
-          <span class="detail-val">Single-use code — permanently redeemed.</span>
-        </div>
-        <div class="detail">
-          <span class="detail-key">Next step</span>
-          <span class="detail-val">Scan a fresh QR from any Green Bank station to earn more points.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="state hidden" id="stateSuccess">
-      <div class="label">REWARD RECEIVED</div>
-      <h1 class="big-plus">+100</h1>
-      <p class="sub">Points added to your account. Your balance has been updated.</p>
-
-      <div class="balance-row">
-        <span class="balance-label">YOUR BALANCE</span>
-        <span class="balance-value" id="successBalance">0</span>
-      </div>
-
-      <div class="detail-list">
-        <div class="detail">
-          <span class="detail-key">Source</span>
-          <span class="detail-val">Green Bank physical QR code.</span>
-        </div>
-        <div class="detail">
-          <span class="detail-key">Status</span>
-          <span class="detail-val">Redeemed successfully — this code cannot be used again.</span>
-        </div>
-        <div class="detail">
-          <span class="detail-key">Redeem</span>
-          <span class="detail-val">Use your points below to order posters or frames from Carmedia.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="shop hidden" id="shopSection">
+    <section class="shop">
       <div class="shop-head">
-        <div class="label">SHOP</div>
-        <h2>Redeem your points</h2>
-        <p class="sub">Physical products are fulfilled by Carmedia. Orders are placed via Instagram DM.</p>
+        <div class="label">STUDY ESSENTIALS</div>
+        <h2>Available to order</h2>
+        <p class="sub">All products are fulfilled by ZoneX Studio. Orders are placed via Instagram DM.</p>
       </div>
 
       <div class="grid">
 
+        <!-- Notebook Set -->
         <article class="card">
           <div class="card-media">
-            <img src="/posters.gif" alt="Poster" onerror="this.parentElement.classList.add('ph'); this.remove();" />
-            <div class="ph-text">POSTER</div>
+            <span class="badge save">Save 25%</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="14" height="18" rx="2"/>
+                <path d="M8 3v18"/><path d="M11 8h4"/><path d="M11 12h4"/><path d="M11 16h2"/>
+              </svg>
+            </div>
+            <div class="ph-text">NOTEBOOK SET</div>
           </div>
           <div class="card-body">
-            <div class="card-name">Poster</div>
-            <div class="card-desc">Single A2 poster, printed on premium matte paper.</div>
-            <div class="card-price">1,000 <span>pts</span></div>
+            <div class="card-cat">Notebooks</div>
+            <div class="card-name">Notebook Set (3)</div>
+            <div class="card-desc">Three A5 hardbound notebooks, 200 pages each — ruled, dotted, and plain.</div>
+            <div class="card-price-row">
+              <div class="card-price">800 <span>pts</span></div>
+              <div class="card-old">1,000</div>
+            </div>
             <div class="card-actions">
-              <button class="btn solid" onclick="attemptPurchase('Poster', 1000)">Purchase</button>
-              <button class="btn ghost" onclick="openInfo('Poster', 1000)" aria-label="More info">
+              <button class="btn solid" onclick="attemptPurchase('Notebook Set', 800)">Purchase</button>
+              <button class="btn ghost" onclick="openInfo('Notebook Set', 800)" aria-label="More info">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <circle cx="12" cy="12" r="10"/>
                   <line x1="12" y1="16" x2="12" y2="12"/>
@@ -129,18 +484,29 @@
           </div>
         </article>
 
+        <!-- Book Bundle -->
         <article class="card">
           <div class="card-media">
-            <img src="/posters.gif" alt="2 Posters" onerror="this.parentElement.classList.add('ph'); this.remove();" />
-            <div class="ph-text">2 POSTERS</div>
+            <span class="badge hot">Popular</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+                <path d="M4 5.5v16"/><path d="M8 7h8"/><path d="M8 11h6"/>
+              </svg>
+            </div>
+            <div class="ph-text">BOOK BUNDLE</div>
           </div>
           <div class="card-body">
-            <div class="card-name">2 Posters</div>
-            <div class="card-desc">Two A2 posters of your choice — save 400 points.</div>
-            <div class="card-price">1,600 <span>pts</span></div>
+            <div class="card-cat">Books</div>
+            <div class="card-name">Book Bundle (2)</div>
+            <div class="card-desc">Two curated study books — pick from fiction, science, or exam-prep titles.</div>
+            <div class="card-price-row">
+              <div class="card-price">1,400 <span>pts</span></div>
+              <div class="card-old">1,800</div>
+            </div>
             <div class="card-actions">
-              <button class="btn solid" onclick="attemptPurchase('2 Posters', 1600)">Purchase</button>
-              <button class="btn ghost" onclick="openInfo('2 Posters', 1600)" aria-label="More info">
+              <button class="btn solid" onclick="attemptPurchase('Book Bundle', 1400)">Purchase</button>
+              <button class="btn ghost" onclick="openInfo('Book Bundle', 1400)" aria-label="More info">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <circle cx="12" cy="12" r="10"/>
                   <line x1="12" y1="16" x2="12" y2="12"/>
@@ -151,18 +517,95 @@
           </div>
         </article>
 
+        <!-- Stationery Kit -->
         <article class="card">
           <div class="card-media">
-            <img src="/posters.gif" alt="Frame" onerror="this.parentElement.classList.add('ph'); this.remove();" />
-            <div class="ph-text">FRAME</div>
+            <span class="badge new">New</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20l4-1 10-10-3-3L5 16z"/>
+                <path d="M14 6l3 3"/><path d="M17 3l4 4"/>
+              </svg>
+            </div>
+            <div class="ph-text">STATIONERY KIT</div>
           </div>
           <div class="card-body">
-            <div class="card-name">Frame</div>
-            <div class="card-desc">Poster with a solid wood frame, ready to hang.</div>
-            <div class="card-price">3,000 <span>pts</span></div>
+            <div class="card-cat">Stationery</div>
+            <div class="card-name">Stationery Kit</div>
+            <div class="card-desc">Pens, pencils, eraser, sharpener, highlighter, and a ruler — all in a zip pouch.</div>
+            <div class="card-price-row">
+              <div class="card-price">1,000 <span>pts</span></div>
+            </div>
             <div class="card-actions">
-              <button class="btn solid" onclick="attemptPurchase('Frame', 3000)">Purchase</button>
-              <button class="btn ghost" onclick="openInfo('Frame', 3000)" aria-label="More info">
+              <button class="btn solid" onclick="attemptPurchase('Stationery Kit', 1000)">Purchase</button>
+              <button class="btn ghost" onclick="openInfo('Stationery Kit', 1000)" aria-label="More info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Study Backpack -->
+        <article class="card">
+          <div class="card-media">
+            <span class="badge">Best Value</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                <path d="M9 13h6"/><path d="M9 17h6"/>
+              </svg>
+            </div>
+            <div class="ph-text">BACKPACK</div>
+          </div>
+          <div class="card-body">
+            <div class="card-cat">Bags</div>
+            <div class="card-name">Study Backpack</div>
+            <div class="card-desc">Lightweight 20L backpack with laptop sleeve and padded straps — perfect for school.</div>
+            <div class="card-price-row">
+              <div class="card-price">2,600 <span>pts</span></div>
+            </div>
+            <div class="card-actions">
+              <button class="btn solid" onclick="attemptPurchase('Study Backpack', 2600)">Purchase</button>
+              <button class="btn ghost" onclick="openInfo('Study Backpack', 2600)" aria-label="More info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Full Study Kit (discounted bundle) -->
+        <article class="card">
+          <div class="card-media">
+            <span class="badge save">Save 30%</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="13" rx="2"/>
+                <path d="M3 11h18"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <path d="M12 11v9"/>
+              </svg>
+            </div>
+            <div class="ph-text">FULL STUDY KIT</div>
+          </div>
+          <div class="card-body">
+            <div class="card-cat">Bundle</div>
+            <div class="card-name">Full Study Kit</div>
+            <div class="card-desc">Notebook set + stationery kit + book bundle — everything you need in one order.</div>
+            <div class="card-price-row">
+              <div class="card-price">2,800 <span>pts</span></div>
+              <div class="card-old">4,000</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn solid" onclick="attemptPurchase('Full Study Kit', 2800)">Purchase</button>
+              <button class="btn ghost" onclick="openInfo('Full Study Kit', 2800)" aria-label="More info">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                   <circle cx="12" cy="12" r="10"/>
                   <line x1="12" y1="16" x2="12" y2="12"/>
@@ -176,22 +619,22 @@
       </div>
     </section>
 
-    <section class="home-cta hidden" id="homeCta">
-      <div class="home-cta-label">EXPLORE</div>
-      <p class="home-cta-text">See how Green Bank works, browse all rewards, and track your progress.</p>
-      <a class="btn solid home-cta-btn" href="/scan/home/">
-        Visit Scan Home
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"/>
-          <polyline points="12 5 19 12 12 19"/>
-        </svg>
-      </a>
+    <section class="note">
+      <div class="label">NOTE</div>
+      <p class="note-text">
+        Points are verified by our team before orders ship. Delivery usually takes 4–9 days after confirmation.
+        To earn more points, visit any SmartBin station and scan the QR code on the bin.
+      </p>
     </section>
 
   </main>
 
   <footer class="foot">
-    <span>REWARDS FULFILLED BY <a href="https://instagram.com/carmedia.in" target="_blank" rel="noopener noreferrer">@CARmedia.in</a></span>
+    <div class="foot-inner">
+      <span>Little Flower Convent Higher Secondary School</span>
+      <span class="dot">·</span>
+      <span>REWARDS FULFILLED BY <a href="https://instagram.com/zonexstudio" target="_blank" rel="noopener noreferrer">@zonexstudio</a></span>
+    </div>
   </footer>
 
   <div class="modal-back hidden" id="modalBack">
@@ -207,12 +650,12 @@
       </div>
 
       <div id="modalInfo">
-        <h3 id="infoTitle">Poster</h3>
+        <h3 id="infoTitle">Notebook Set</h3>
         <p class="modal-text" id="infoText"></p>
         <div class="detail-list">
           <div class="detail">
             <span class="detail-key">Order via</span>
-            <span class="detail-val">Instagram DM to <strong>@carmedia.in</strong></span>
+            <span class="detail-val">Instagram DM to <strong>@zonexstudio</strong></span>
           </div>
           <div class="detail">
             <span class="detail-key">Verification</span>
@@ -223,13 +666,13 @@
             <span class="detail-val">Usually 4–9 days after confirmation.</span>
           </div>
         </div>
-        <a class="btn solid insta" href="https://instagram.com/carmedia.in" target="_blank" rel="noopener noreferrer">
+        <a class="btn solid insta" href="https://instagram.com/zonexstudio" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <rect x="3" y="3" width="18" height="18" rx="5"/>
             <circle cx="12" cy="12" r="4"/>
             <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
           </svg>
-          @carmedia.in
+          @zonexstudio
         </a>
       </div>
 
@@ -246,7 +689,7 @@
             <span class="detail-val" id="insufficientRequired">0</span>
           </div>
         </div>
-        <p class="modal-note">Scan more QR codes from Green Bank stations to earn additional points.</p>
+        <p class="modal-note">Scan more QR codes from SmartBin stations to earn additional points.</p>
       </div>
     </div>
   </div>
@@ -257,9 +700,9 @@
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhmZXZlZGJxa2pnd3ljZHRyYW5tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1Mzk4MDgsImV4cCI6MjEwODExNTgwOH0.RYainvFoFqOe-cF5CcjPPtGa3NJs4PHcqtDaZOrLbHY";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const DEVICE_KEY = "greenbank.device";
-    const NAME_KEY   = "greenbank.name";
-    const POINTS_KEY = "greenbank.points";
+    const DEVICE_KEY = "smartbin.device";
+    const NAME_KEY   = "smartbin.name";
+    const POINTS_KEY = "smartbin.points";
     const $ = (id) => document.getElementById(id);
 
     function getDeviceId() {
@@ -282,65 +725,27 @@
         return (data || []).reduce((s, r) => s + (r.points || 0), 0);
       } catch (e) { return null; }
     }
-    async function fetchServerTotalWithRetry(attempts = 3) {
-      for (let i = 0; i < attempts; i++) {
-        const t = await fetchServerTotal();
-        if (t !== null) return t;
-        await new Promise((r) => setTimeout(r, 300));
-      }
-      return null;
-    }
 
-    function showState(id) {
-      ["stateLoading","stateInvalid","stateUsed","stateSuccess"].forEach((s) => $(s).classList.add("hidden"));
-      if (id) $(id).classList.remove("hidden");
+    async function fetchTotals() {
+      try {
+        const { data, error } = await sb
+          .from("submissions").select("points")
+          .eq("device_id", getDeviceId());
+        if (error) return { total: 0, scans: 0 };
+        return {
+          total: (data || []).reduce((s, r) => s + (r.points || 0), 0),
+          scans: (data || []).length,
+        };
+      } catch (e) {
+        return { total: 0, scans: 0 };
+      }
     }
 
     (async function boot() {
-      const token = new URLSearchParams(location.search).get("qr");
-      if (!token) { showState("stateInvalid"); return; }
-
-      try {
-        const u = new URL(location.href);
-        u.searchParams.delete("qr");
-        history.replaceState({}, "", u.pathname);
-      } catch (_) {}
-
-      const { data, error } = await sb.rpc("redeem_qr_token", {
-        p_token: token,
-        p_device_id: getDeviceId(),
-        p_identity: getIdentity(),
-        p_name: getName(),
-      });
-
-      if (error || !data) { showState("stateInvalid"); return; }
-
-      if (data.ok) {
-        const awarded = Number(data.points) || 100;
-        const serverTotal = await fetchServerTotalWithRetry();
-        const displayBalance = serverTotal !== null
-          ? serverTotal
-          : (parseInt(localStorage.getItem(POINTS_KEY) || "0", 10) || 0) + awarded;
-
-        localStorage.setItem(POINTS_KEY, String(displayBalance));
-        $("successBalance").textContent = displayBalance.toLocaleString();
-        showState("stateSuccess");
-        $("shopSection").classList.remove("hidden");
-        $("homeCta").classList.remove("hidden");
-      } else if (data.reason === "used") {
-        const serverTotal = await fetchServerTotalWithRetry(2);
-        const displayBalance = serverTotal !== null
-          ? serverTotal
-          : parseInt(localStorage.getItem(POINTS_KEY) || "0", 10) || 0;
-
-        localStorage.setItem(POINTS_KEY, String(displayBalance));
-        $("usedBalance").textContent = displayBalance.toLocaleString();
-        showState("stateUsed");
-        $("shopSection").classList.remove("hidden");
-        $("homeCta").classList.remove("hidden");
-      } else {
-        showState("stateInvalid");
-      }
+      const totals = await fetchTotals();
+      $("balanceValue").textContent = totals.total.toLocaleString();
+      $("scansValue").textContent = totals.scans;
+      localStorage.setItem(POINTS_KEY, String(totals.total));
     })();
 
     async function attemptPurchase(name, price) {
@@ -365,7 +770,7 @@
       $("modalLabel").textContent = "ORDER";
       $("infoTitle").textContent = name;
       $("infoText").innerHTML =
-        `Order your <strong>${name.toLowerCase()}</strong> by messaging <strong>@carmedia.in</strong> on Instagram. ` +
+        `Order your <strong>${name.toLowerCase()}</strong> by messaging <strong>@zonexstudio</strong> on Instagram. ` +
         `Total cost: <strong>${price.toLocaleString()} points</strong>.`;
       $("modalBack").classList.remove("hidden");
     }
