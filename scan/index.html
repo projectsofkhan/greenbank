@@ -129,10 +129,7 @@
     .hero .sub { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.6; }
 
     /* Stats */
-    .stats {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .stat {
       position: relative;
       padding: 22px 24px;
@@ -155,6 +152,11 @@
       font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em;
       color: var(--ink); font-variant-numeric: tabular-nums;
     }
+    .stat-sub {
+      font-size: 0.72rem; color: var(--muted); font-weight: 500;
+    }
+    .stat-sub .ok { color: var(--green-700); font-weight: 700; }
+    .stat-sub .fail { color: #d64545; font-weight: 700; }
 
     /* How it works */
     .how { display: flex; flex-direction: column; gap: 20px; }
@@ -347,6 +349,20 @@
 
     .hidden { display: none !important; }
 
+    /* Debug banner (only shows if RPC errors) */
+    .debug-banner {
+      background: #fff4f4;
+      border: 1px solid #f0b4b4;
+      color: #8a1f1f;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .debug-banner.show { display: block; }
+    .debug-banner strong { color: #6a1010; }
+
     /* Mobile */
     @media (max-width: 720px) {
       .topbar { padding: 12px 16px; }
@@ -400,6 +416,8 @@
 
   <main class="page">
 
+    <div class="debug-banner" id="debugBanner"></div>
+
     <section class="hero">
       <div class="label">SCAN · EARN · REDEEM</div>
       <h1>SmartBin <span class="grad">Rewards</span></h1>
@@ -413,10 +431,12 @@
       <div class="stat">
         <div class="stat-label">BALANCE</div>
         <div class="stat-value" id="balanceValue">—</div>
+        <div class="stat-sub" id="balanceSub"></div>
       </div>
       <div class="stat">
         <div class="stat-label">TOTAL SCANS</div>
         <div class="stat-value" id="scansValue">—</div>
+        <div class="stat-sub" id="scansSub"></div>
       </div>
     </section>
 
@@ -582,7 +602,7 @@
           </div>
         </article>
 
-        <!-- Full Study Kit (discounted bundle) -->
+        <!-- Full Study Kit -->
         <article class="card">
           <div class="card-media">
             <span class="badge save">Save 30%</span>
@@ -716,14 +736,33 @@
     function getName() { return localStorage.getItem(NAME_KEY) || "Guest"; }
     function getIdentity() { return `${getName()}-${getDeviceId()}`; }
 
+    /* ---------- Debug helper ---------- */
+    function showDebug(msg) {
+      const el = $("debugBanner");
+      if (!el) return;
+      el.innerHTML = msg;
+      el.classList.add("show");
+    }
+    function hideDebug() {
+      const el = $("debugBanner");
+      if (el) el.classList.remove("show");
+    }
+
+    /* ---------- Data fetching ---------- */
     async function fetchServerTotal() {
       try {
         const { data, error } = await sb
           .from("submissions").select("points")
           .eq("device_id", getDeviceId());
-        if (error) return null;
+        if (error) {
+          console.error("submissions fetch error:", error);
+          return null;
+        }
         return (data || []).reduce((s, r) => s + (r.points || 0), 0);
-      } catch (e) { return null; }
+      } catch (e) {
+        console.error("submissions fetch exception:", e);
+        return null;
+      }
     }
 
     async function fetchTotals() {
@@ -731,23 +770,106 @@
         const { data, error } = await sb
           .from("submissions").select("points")
           .eq("device_id", getDeviceId());
-        if (error) return { total: 0, scans: 0 };
+        if (error) {
+          console.error("totals fetch error:", error);
+          return { total: 0, scans: 0, error };
+        }
         return {
           total: (data || []).reduce((s, r) => s + (r.points || 0), 0),
           scans: (data || []).length,
         };
       } catch (e) {
-        return { total: 0, scans: 0 };
+        console.error("totals fetch exception:", e);
+        return { total: 0, scans: 0, error: e };
       }
     }
 
+    /* Best-effort fail logging (does nothing if table missing) */
+    async function logAttempt(status, reason) {
+      try {
+        await sb.from("scan_attempts").insert({
+          device_id: getDeviceId(),
+          identity: getIdentity(),
+          status: status,
+          reason: reason || null,
+          created_at: new Date().toISOString()
+        });
+      } catch (_) { /* table may not exist — ignore */ }
+    }
+
+    /* Also count fails from submissions if status column exists */
+    async function fetchAttemptStats() {
+      try {
+        const { data, error } = await sb
+          .from("scan_attempts")
+          .select("status")
+          .eq("device_id", getDeviceId());
+        if (error) return null;
+        const rows = data || [];
+        return {
+          ok: rows.filter(r => r.status === "ok").length,
+          fail: rows.filter(r => r.status === "fail" || r.status === "used" || r.status === "invalid").length,
+          total: rows.length
+        };
+      } catch (_) { return null; }
+    }
+
+    /* ---------- Boot ---------- */
     (async function boot() {
       const totals = await fetchTotals();
+
+      if (totals.error) {
+        showDebug(
+          "<strong>Couldn't load scans.</strong> Supabase returned an error while reading <code>submissions</code>. " +
+          "Check the browser console for details."
+        );
+      }
+
       $("balanceValue").textContent = totals.total.toLocaleString();
       $("scansValue").textContent = totals.scans;
       localStorage.setItem(POINTS_KEY, String(totals.total));
+
+      /* attempt stats (scans vs fails) */
+      const stats = await fetchAttemptStats();
+      if (stats) {
+        $("balanceSub").innerHTML =
+          `<span class="ok">${stats.ok} ok</span> · <span class="fail">${stats.fail} failed</span>`;
+        $("scansSub").innerHTML =
+          `successful: <span class="ok">${stats.ok}</span> · failed: <span class="fail">${stats.fail}</span>`;
+      } else {
+        $("balanceSub").textContent = "tracking attempts unavailable";
+        $("scansSub").textContent = "tracking attempts unavailable";
+      }
+
+      /* If the URL has a qr token, this is a scan landing.
+         Handle the RPC result here so failures are logged. */
+      const token = new URLSearchParams(location.search).get("qr");
+      if (token) {
+        const { data, error } = await sb.rpc("redeem_qr_token", {
+          p_token: token,
+          p_device_id: getDeviceId(),
+          p_identity: getIdentity(),
+          p_name: getName(),
+        });
+
+        if (error) {
+          console.error("redeem_qr_token error:", error);
+          await logAttempt("fail", "rpc_error:" + (error.message || "unknown"));
+          showDebug(
+            "<strong>Scan failed.</strong> The QR could not be redeemed. " +
+            "Error: <code>" + (error.message || "unknown") + "</code>"
+          );
+        } else if (data && data.ok) {
+          await logAttempt("ok", null);
+        } else if (data && data.reason === "used") {
+          await logAttempt("used", "already_used");
+        } else {
+          await logAttempt("invalid", (data && data.reason) || "invalid");
+        }
+      }
     })();
 
+    /* ---------- Purchase ---------- */
     async function attemptPurchase(name, price) {
       let balance = await fetchServerTotal();
       if (balance === null) balance = parseInt(localStorage.getItem(POINTS_KEY) || "0", 10) || 0;
